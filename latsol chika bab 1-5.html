@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latsol Chika untuk Ghiva 🤍</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #fff1f6;
+  color: #543b49;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px #e8b6ca;
+}
+
+h1 {
+  text-align: center;
+  color: #d65d91;
+  font-size: 27px;
+}
+
+.motivasi {
+  background: #fff0f6;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+button {
+  background: #d96b9a;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button:hover {
+  background: #b94f7e;
+}
+
+.pilihan {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #fff1f6;
+  color: #543b49;
+  border: 1px solid #f1c6d8;
+  margin: 10px 0;
+}
+
+.pilihan.benar {
+  background: #d9f5e3;
+}
+
+.pilihan.salah {
+  background: #ffdddd;
+}
+
+.hidden {
+  display: none;
+}
+
+#hasil {
+  text-align: center;
+  font-size: 22px;
+  color: #d65d91;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<section id="halamanAwal">
+<h1>latsol buatan chika imup<br>
+khusus ghiva my lop🤍</h1>
+
+<div class="motivasi">
+🌷 Semangat belajar ya sayang! 🌷
+<br><br>
+Jangan takut salah saat mengerjakan.
+Terus belajar dan jangan mudah menyerah.
+Aku percaya kamu bisa mencapai impianmu.
+<br><br>
+Ganbatte ne, sayang! 🤍
+</div>
+
+<br>
+<p style="text-align:center">
+Minna no Nihongo Bab 1–5<br>
+40 Soal Latihan
+</p>
+
+<center>
+<button onclick="mulai()">MULAI LATIHAN 🤍</button>
+</center>
+</section>
+
+<section id="halamanSoal" class="hidden">
+
+<h3 id="kategori"></h3>
+<p id="nomor"></p>
+<hr>
+
+<h3 id="pertanyaan"></h3>
+
+<div id="pilihan"></div>
+
+<p id="pembahasan"></p>
+
+<button id="lanjut" onclick="berikutnya()" disabled>
+LANJUT →
+</button>
+
+</section>
+
+<section id="halamanHasil" class="hidden">
+
+<h1>LATIHAN SELESAI! 🎉</h1>
+
+<div id="hasil"></div>
+
+<p id="pesan"></p>
+
+<center>
+<button onclick="location.reload()">ULANGI LATIHAN</button>
+</center>
+
+</section>
+
+</div>
+
+<script>
+
+const soal = [
+
+/* MOJIGOI */
+
+{kategori:"MOJIGOI",q:"Arti かいしゃいん adalah?",p:["Guru","Pegawai perusahaan","Dokter","Mahasiswa"],a:1,e:"かいしゃいん berarti pegawai perusahaan."},
+
+{kategori:"MOJIGOI",q:"としょかん artinya?",p:["Perpustakaan","Rumah sakit","Sekolah","Stasiun"],a:0,e:"としょかん berarti perpustakaan."},
+
+{kategori:"MOJIGOI",q:"Bahasa Jepang 'jam berapa' adalah?",p:["なんさい","なんじ","なんがつ","なんにち"],a:1,e:"なんじ berarti jam berapa."},
+
+{kategori:"MOJIGOI",q:"きょう artinya?",p:["Kemarin","Besok","Hari ini","Setiap hari"],a:2,e:"きょう berarti hari ini."},
+
+{kategori:"MOJIGOI",q:"えき artinya?",p:["Sekolah","Stasiun","Bank","Toko"],a:1,e:"えき berarti stasiun."},
+
+{kategori:"MOJIGOI",q:"おきます artinya?",p:["Tidur","Bangun","Makan","Minum"],a:1,e:"おきます berarti bangun."},
+
+{kategori:"MOJIGOI",q:"にちようび adalah hari?",p:["Senin","Selasa","Minggu","Jumat"],a:2,e:"にちようび berarti hari Minggu."},
+
+{kategori:"MOJIGOI",q:"でんしゃ artinya?",p:["Bus","Pesawat","Kereta listrik","Kapal"],a:2,e:"でんしゃ berarti kereta listrik."},
+
+{kategori:"MOJIGOI",q:"まいあさ artinya?",p:["Setiap pagi","Setiap malam","Setiap bulan","Setiap tahun"],a:0,e:"まいあさ berarti setiap pagi."},
+
+{kategori:"MOJIGOI",q:"しんぶん artinya?",p:["Majalah","Surat kabar","Buku","Surat"],a:1,e:"しんぶん berarti surat kabar."},
+
+/* KANJI */
+
+{kategori:"KANJI",q:"Kanji 人 dibaca?",p:["ひと","やま","かわ","くち"],a:0,e:"人 dibaca ひと, artinya orang."},
+
+{kategori:"KANJI",q:"Kanji 山 artinya?",p:["Sungai","Gunung","Pohon","Laut"],a:1,e:"山 berarti gunung."},
+
+{kategori:"KANJI",q:"Kanji untuk air adalah?",p:["火","木","水","金"],a:2,e:"水 berarti air."},
+
+{kategori:"KANJI",q:"Kanji 木 artinya?",p:["Bulan","Matahari","Pohon","Bumi"],a:2,e:"木 berarti pohon."},
+
+{kategori:"KANJI",q:"三 adalah angka?",p:["Satu","Dua","Tiga","Empat"],a:2,e:"三 dibaca さん, artinya tiga."},
+
+{kategori:"KANJI",q:"Kanji 日 memiliki arti?",p:["Hari","Bulan","Tahun","Jam"],a:0,e:"日 dapat berarti hari atau matahari."},
+
+{kategori:"KANJI",q:"月 dibaca つき artinya?",p:["Bintang","Bulan","Langit","Awan"],a:1,e:"月 berarti bulan."},
+
+{kategori:"KANJI",q:"Kanji angka lima adalah?",p:["四","五","六","七"],a:1,e:"五 dibaca ご."},
+
+{kategori:"KANJI",q:"川 artinya?",p:["Laut","Sungai","Gunung","Hutan"],a:1,e:"川 berarti sungai."},
+
+{kategori:"KANJI",q:"学生 artinya?",p:["Guru","Pelajar","Pegawai","Dokter"],a:1,e:"学生 berarti pelajar atau mahasiswa."},
+
+/* DOKKAI */
+
+{kategori:"DOKKAI",q:"わたしは マリアです。 Siapa namanya?",p:["Yuki","Maria","Sato","Ani"],a:1,e:"Namanya Maria."},
+
+{kategori:"DOKKAI",q:"ミラーさんは かいしゃいんです。 Pekerjaan Miller?",p:["Guru","Dokter","Pegawai perusahaan","Pelajar"],a:2,e:"Miller adalah pegawai perusahaan."},
+
+{kategori:"DOKKAI",q:"これは わたしの ほんです。 Buku ini milik siapa?",p:["Guru","Saya","Teman","Ibu"],a:1,e:"わたしの berarti milik saya."},
+
+{kategori:"DOKKAI",q:"あそこは としょかんです。 Apa tempatnya?",p:["Sekolah","Rumah sakit","Perpustakaan","Stasiun"],a:2,e:"としょかん berarti perpustakaan."},
+
+{kategori:"DOKKAI",q:"わたしは 6じに おきます。 Bangun jam berapa?",p:["5","6","7","8"],a:1,e:"6じ berarti pukul enam."},
+
+{kategori:"DOKKAI",q:"きょうは げつようびです。 Hari ini?",p:["Minggu","Senin","Selasa","Sabtu"],a:1,e:"げつようび berarti Senin."},
+
+{kategori:"DOKKAI",q:"7じから 8じまで べんきょうします。 Berapa lama belajar?",p:["30 menit","1 jam","2 jam","3 jam"],a:1,e:"Dari pukul 7 sampai 8 adalah satu jam."},
+
+{kategori:"DOKKAI",q:"がっこうは やすみです。 Artinya?",p:["Sekolah libur","Sekolah ramai","Sekolah baru","Sekolah jauh"],a:0,e:"やすみ berarti libur."},
+
+{kategori:"DOKKAI",q:"にほんごの じしょです。 Benda apakah itu?",p:["Kamus Jepang","Buku Inggris","Koran","Majalah"],a:0,e:"じしょ berarti kamus."},
+
+{kategori:"DOKKAI",q:"あしたは 6じに おきます。 Besok bangun jam?",p:["5","6","7","8"],a:1,e:"あした berarti besok."},
+
+/* HYOUGEN */
+
+{kategori:"HYOUGEN",q:"Ungkapan pertama kali bertemu?",p:["おやすみなさい","はじめまして","いただきます","ただいま"],a:1,e:"はじめまして digunakan saat pertama kali bertemu."},
+
+{kategori:"HYOUGEN",q:"Cara memperkenalkan nama?",p:["わたしは チカです","わたしを チカ","チカのです","チカにます"],a:0,e:"わたしは ～です adalah pola perkenalan."},
+
+{kategori:"HYOUGEN",q:"おなまえは？ menanyakan?",p:["Umur","Nama","Asal","Pekerjaan"],a:1,e:"おなまえは berarti siapa nama Anda?"},
+
+{kategori:"HYOUGEN",q:"わたし ___ インドネシアじんです。",p:["を","に","は","で"],a:2,e:"Partikel は menandai topik."},
+
+{kategori:"HYOUGEN",q:"これ ___ なんですか。",p:["は","を","に","へ"],a:0,e:"これ は なんですか berarti ini apa?"},
+
+{kategori:"HYOUGEN",q:"7じ ___ おきます。",p:["を","に","で","は"],a:1,e:"Partikel に menunjukkan waktu."},
+
+{kategori:"HYOUGEN",q:"Ungkapan terima kasih?",p:["すみません","ありがとうございます","ただいま","おやすみ"],a:1,e:"ありがとうございます berarti terima kasih."},
+
+{kategori:"HYOUGEN",q:"バス ___ がっこうへ いきます。",p:["を","で","に","は"],a:1,e:"で menunjukkan alat transportasi."},
+
+{kategori:"HYOUGEN",q:"Saya pergi ke Jepang.",p:["にほんから きます","にほんへ いきます","にほんで います","にほんを です"],a:1,e:"にほんへ いきます berarti pergi ke Jepang."},
+
+{kategori:"HYOUGEN",q:"Saat seseorang berangkat, kita mengatakan?",p:["いってきます","いってらっしゃい","ただいま","おかえりなさい"],a:1,e:"いってらっしゃい diucapkan kepada orang yang pergi."}
+
+];
+
+let nomor = 0;
+let nilai = 0;
+let sudahJawab = false;
+
+function mulai(){
+ document.getElementById("halamanAwal").classList.add("hidden");
+ document.getElementById("halamanSoal").classList.remove("hidden");
+ tampilkan();
+}
+
+function tampilkan(){
+ sudahJawab = false;
+ let s = soal[nomor];
+
+ document.getElementById("kategori").innerText=s.kategori;
+ document.getElementById("nomor").innerText=
+ "Soal "+(nomor+1)+" / "+soal.length;
+ document.getElementById("pertanyaan").innerText=s.q;
+ document.getElementById("pembahasan").innerText="";
+ document.getElementById("lanjut").disabled=true;
+
+ let area=document.getElementById("pilihan");
+ area.innerHTML="";
+
+ s.p.forEach((pilihan,i)=>{
+  let b=document.createElement("button");
+  b.className="pilihan";
+  b.innerText=String.fromCharCode(65+i)+". "+pilihan;
+  b.onclick=()=>jawab(i);
+  area.appendChild(b);
+ });
+}
+
+function jawab(i){
+ if(sudahJawab)return;
+ sudahJawab=true;
+
+ let s=soal[nomor];
+ let tombol=document.querySelectorAll(".pilihan");
+
+ if(i===s.a)nilai++;
+
+ tombol.forEach((b,j)=>{
+  b.disabled=true;
+  if(j===s.a)b.classList.add("benar");
+  else if(j===i)b.classList.add("salah");
+ });
+
+ document.getElementById("pembahasan").innerText=
+ (i===s.a?"Benar! 🤍 ":"Belum tepat. ") + s.e;
+
+ document.getElementById("lanjut").disabled=false;
+}
+
+function berikutnya(){
+ if(!sudahJawab)return;
+
+ nomor++;
+
+ if(nomor<soal.length){
+  tampilkan();
+ }else{
+  selesai();
+ }
+}
+
+function selesai(){
+ document.getElementById("halamanSoal").classList.add("hidden");
+ document.getElementById("halamanHasil").classList.remove("hidden");
+
+ document.getElementById("hasil").innerText=
+ nilai+" / 40";
+
+ let pesan="";
+ if(nilai>=36)pesan="Wah hebat banget sayang! 🌷";
+ else if(nilai>=28)pesan="Bagus sayang, terus semangat belajar!";
+ else if(nilai>=20)pesan="Sudah bagus, yuk belajar lagi!";
+ else pesan="Jangan menyerah ya sayang. Kamu pasti bisa!";
+
+ document.getElementById("pesan").innerText=pesan;
+}
+
+</script>
+</body>
+</html>
